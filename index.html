@@ -1946,6 +1946,25 @@ const SESSIONS = [
 ],
     finisher: { label: "Conditioning finisher — 30s on / 30s off", moves: ["KB Swing · 12 kg","Light DB Thruster"], timer: { leadInSec: 5, workSec: 30, restSec: 30, rounds: 6 } }
   },
+  { id: 'rtn-w3-a', type: 'gym', category: 'Gym', block: 'return-nov26', week: 3, slot: 'A', wkStart: '2026-11-30', wkEnd: '2026-12-06', title: "Return Day 5 — Upper Focus", duration: "~50 min", loads: GYM_LOADS_BOG,
+    warmup: ["Arm circles — 15 each direction","Scapular pulls — 15","Empty-hand press pattern — 15","Load the York pair for lateral raises: 2.5 + 0.5 kg on each end"],
+    exercises: [
+      { name: "DB Bench Press", tempo: "2-0-1-0", rest: "2:00", cue: ["Flat bench, 66 lb · 30 kg DB in each hand", "Stop with about 2 reps left"], loads: HEX_LOADS,
+        sets: [ W("66 lb · 30 kg",10,2), W("66 lb · 30 kg",10,2), W("66 lb · 30 kg",10,2), W("66 lb · 30 kg",10,2) ] },
+      { name: "One-Arm DB Row", tempo: "1-1-1-0", rest: "1:30", cue: ["Flat bench: same-side knee and hand on the bench, other foot on the floor", "66 lb · 30 kg DB", "Reps per arm — log 12, not 24"], loads: HEX_LOADS,
+        sets: [ W("66 lb · 30 kg","12/arm",3), W("66 lb · 30 kg","12/arm",3), W("66 lb · 30 kg","12/arm",3), W("66 lb · 30 kg","12/arm",3) ] },
+      { name: "Seated DB Shoulder Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bench upright, back supported, 33 lb · 15 kg DB in each hand"], loads: HEX_LOADS,
+        sets: [ W("33 lb · 15 kg",12,2), W("33 lb · 15 kg",12,2), W("33 lb · 15 kg",12,2) ] },
+      { name: "Lateral Raise", tempo: "2-0-1-0", rest: "1:00", cue: ["York pair — each end: 2.5 + 0.5 kg = 7.5 kg = 16.5 lb per dumbbell (handle ~1.5 kg, estimated)", "Add the 0.5 to each end of the 6.5 kg setup", "You had 3 reps left at 15, so the reps go up, not the weight", "Slight elbow bend, no swing"], loads: YORK_LOADS,
+        sets: [ W("16.5 lb · 7.5 kg",18,2), W("16.5 lb · 7.5 kg",18,2), W("16.5 lb · 7.5 kg",18,2) ] },
+      { name: "Hammer Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["33 lb · 15 kg hex DB in each hand", "Standing, no swing"], loads: HEX_LOADS,
+        sets: [ W("33 lb · 15 kg",10,2), W("33 lb · 15 kg",10,2), W("33 lb · 15 kg",10,2) ] },
+      { name: "Single-Leg Seated Calf Raise", tempo: "2-2-1-0", rest: "1:00", cue: ["Seated on the bench, ONE dumbbell stood on the working thigh, one leg at a time", "Slow down, deep stretch at the bottom, 2 s hold at the top", "ONE 66 lb · 30 kg hex DB — nothing stacked, nothing balanced on top", "Tempo does the work, not more weight"], loads: HEX_LOADS,
+        sets: [ W("66 lb · 30 kg","25/leg",1), W("66 lb · 30 kg","25/leg",1), W("66 lb · 30 kg","25/leg",1) ] },
+      { name: "Front Plank", tempo: "hold", rest: "0:30", cue: ["Elbows under shoulders, straight line head to heels, breathe", "No leg lifting, no hip stacking", "If it reproduces the groin pain, stop the set"],
+        sets: [ W("Bodyweight","45 s",1), W("Bodyweight","45 s",1), W("Bodyweight","45 s",1) ] },
+],
+  },
   { id: 'cond-a-nov26', type: 'kb-metcon', category: 'Conditioning', block: 'return-nov26', week: 2, slot: 'C', wkStart: '2026-11-16', wkEnd: '2026-11-22', title: "Conditioning A — Swings + Get-Ups", duration: "~15-20 min", metconKind: 'forCompletion',
     protocol: [
       "EASY day — conversational pace, leave gas in the tank.",
@@ -2016,7 +2035,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.3';
+const APP_VERSION = 'Iron Protocol v9.4';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
@@ -3509,7 +3528,10 @@ function makeDraft(ex, eIdx, sIdx, ssState) {
   let u, w;
   if (a && has(a.w)) { u = has(a.kg) ? 'kg' : 'lb'; w = String(has(a.kg) ? a.kg : a.w); }
   else if (carried) { u = has(tgt.kg) ? 'kg' : 'lb'; w = String(has(tgt.kg) ? tgt.kg : tgt.w); }
-  else { u = plan.unit || state.wUnit || 'lb'; w = isFinite(plan.lb) ? num1(u === 'kg' ? plan.kg : plan.lb) : ''; }
+  // Opens in POUNDS unless he last chose kilos. He reads and writes his loads in lb ("10 reps w/66lb DBs",
+  // "16.5lbs - 7.5kg"), so lb is the box he expects to be typing into; kg is one tap away and the line
+  // under the box always shows the other unit.
+  else { u = state.wUnit || 'lb'; w = isFinite(plan.lb) ? num1(u === 'kg' ? plan.kg : plan.lb) : ''; }
   return {
     u: u, w: w,
     r: a && has(a.r) ? String(a.r) : (carried && tgt.r !== s.r ? String(tgt.r) : repsLead(s.r)),
