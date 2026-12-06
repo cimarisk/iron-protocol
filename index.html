@@ -2012,6 +2012,78 @@ const SESSIONS = [
       "Finish: 60-90s slow dead bugs — low back pressed flat into the floor."
     ],
     timer: { mode: 'interval', leadInSec: 10, workSec: 40, restSec: 20, rounds: 12, moves: ["Goblet squat","Push-ups","Farmer carry","Glute bridge"] }
+  },
+  { id: 'elp-w1-a', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'A', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D1 — Squat Assessment", duration: "~60 min",
+    warmup: ["Longer than usual — the gym is an unheated warehouse","Foam roll ~5 min: quads, glutes, hips, lower back","Bodyweight squat — 15","Leg swings — 10 each way, front and side","Empty bar squat — 10, then 10 more"],
+    exercises: [
+      { name: "Back Squat", tempo: "3-0-1-0", rest: "3:00", cue: ["Per side: 95 = one 25 · 135 = one 45 · 165 = 45+10+5 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+35", "The last three are the assessment — keep climbing while the bar moves clean", "Stop at the rung where you hit RIR 0-1. That number is your squat.", "First barbell squat since September — the ramp is there so you find out loaded, not cold"],
+        sets: [ R(45,8), R(95,5), R(135,5), R(165,3), W(185,5,2), W(195,5,2), W(205,5,2) ] },
+      { name: "Leg Press", tempo: "2-0-1-0", rest: "2:00", cue: ["New machine — this set is calibration, not a prescription", "Find a load that leaves about 2 reps and write down the plate count per side", "Next week it gets programmed off that number"],
+        sets: [ W("calibrate",12,2), W("calibrate",12,2), W("calibrate",12,2) ] },
+      { name: "Floor DB Glute Bridge", tempo: "2-1-1-1", rest: "1:30", cue: ["Flat on your back on the floor, one dumbbell across the hips", "Squeeze at the top, do not arch the lower back to get higher"],
+        sets: [ W(70,12,2), W(70,12,2), W(70,12,2) ] },
+      { name: "Seated Calf Raise", tempo: "2-2-1-0", rest: "1:00", cue: ["Bent knee — this is soleus work, it stays bent", "If they have a seated calf machine, use it and record the stack number", "If not: one dumbbell stood on the working thigh, one leg at a time", "Protected work. Three sets, every time, no exceptions."],
+        sets: [ W(70,"20/leg",1), W(70,"20/leg",1), W(70,"20/leg",1) ] },
+      { name: "Dead Bug", tempo: "slow", rest: "0:45", cue: ["Lower back flat on the floor the whole time", "Opposite arm and leg, slow, stop if the back lifts"],
+        sets: [ W("Bodyweight","10/side",2), W("Bodyweight","10/side",2), W("Bodyweight","10/side",2) ] },
+],
+  },
+  { id: 'elp-w1-b', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'B', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D2 — Press Assessment", duration: "~60 min",
+    warmup: ["Foam roll ~3 min: upper back, lats","Arm circles — 15 each direction","Scapular pulls — 15","Empty bar bench — 15, then empty bar overhead press — 15"],
+    exercises: [
+      { name: "Bench Press", tempo: "2-1-1-0", rest: "3:00", cue: ["Per side: 95 = one 25 · 135 = one 45 · 155 = 45+10 · 165 = 45+10+5 · 175 = 45+10+10", "Climb while the bar moves clean, stop at RIR 0-1", "August top set was 175 x 6 — that is the mark, not a ceiling"],
+        sets: [ R(45,10), R(95,5), R(135,5), W(155,5,2), W(165,5,2), W(175,5,2) ] },
+      { name: "Barbell Overhead Press", tempo: "2-0-1-0", rest: "2:30", cue: ["Per side: 65 = one 10 · 85 = 10+10 · 95 = one 25 · 105 = 25+5 · 115 = one 35", "First barbell overhead press on record — there is nothing to beat, this sets the baseline", "Standing, squeeze the glutes, do not lean back to finish the rep", "If 115 still moves, keep adding 10 until it does not"],
+        sets: [ R(45,8), R(65,5), R(85,5), W(95,5,2), W(105,5,2), W(115,5,2) ] },
+      { name: "Single-Arm DB Row", tempo: "1-1-1-0", rest: "1:30", cue: ["Flat bench: same-side knee and hand on the bench, other foot on the floor", "Nearest dumbbell to 70 lb on their rack", "Reps per arm — log 10, not 20"],
+        sets: [ W(70,"10/arm",2), W(70,"10/arm",2), W(70,"10/arm",2), W(70,"10/arm",2) ] },
+      { name: "DB Biceps Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Strict standing, no swing, no body english", "Biceps are the weak point — this is a featured lift, not a finisher", "If you finish 12 with 3+ left, go up 5 lb next set"],
+        sets: [ W(30,12,2), W(30,12,2), W(30,12,2) ] },
+      { name: "Hammer Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Neutral grip, standing", "You ran 33 lb at RIR 2 in Bogota three weeks ago"],
+        sets: [ W(35,10,2), W(35,10,2), W(35,10,2) ] },
+      { name: "Lateral Raise", tempo: "2-0-1-0", rest: "1:00", cue: ["Slight elbow bend, no swing", "You had 3 reps left at 16.5 lb — this is the step up"],
+        sets: [ W(20,15,2), W(20,15,2), W(20,15,2) ] },
+],
+  },
+  { id: 'elp-w1-c', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'C', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D3 — Deadlift Assessment", duration: "~60 min",
+    warmup: ["Longest warm-up of the week — cold warehouse, heavy hinge, right side still grumbling","Foam roll ~5 min: hamstrings, glutes, lower back","Bodyweight hip hinge — 15","Glute bridge — 15","Empty bar RDL — 10, then bar deadlift — 10"],
+    exercises: [
+      { name: "Barbell Deadlift", tempo: "1-0-1-1", rest: "3:00", cue: ["Pull on the matted platform area — most of that floor is bare concrete", "Per side: 135 = one 45 · 155 = 45+10 · 185 = 45+25 · 205 = 45+35 · 225 = two 45s", "You hit 220 x 3 in August and that was your own call, not a prescription", "Stop at RIR 0-1. If the back rounds, that set was the last one."],
+        sets: [ R(135,5), R(155,5), R(185,3), W(205,5,2), W(225,5,2) ] },
+      { name: "Pull-Up", tempo: "2-0-1-0", rest: "2:00", cue: ["Bodyweight, full hang to chin over the bar", "Five sets, stop each one with a rep left"],
+        sets: [ W("Bodyweight","AMRAP",1), W("Bodyweight","AMRAP",1), W("Bodyweight","AMRAP",1), W("Bodyweight","AMRAP",1), W("Bodyweight","AMRAP",1) ] },
+      { name: "Goblet Squat", tempo: "3-0-1-0", rest: "1:30", cue: ["One dumbbell held at the chest", "Spine-sparing counterweight to the pulling — upright torso, no forward lean"],
+        sets: [ W(70,12,2), W(70,12,2), W(70,12,2) ] },
+      { name: "Suitcase Carry", tempo: "walk", rest: "1:30", cue: ["One dumbbell, one side, stay square — do not lean away from it", "Grip finisher, goes after every pull is banked"],
+        sets: [ W(70,"40 steps",2), W(70,"40 steps",2), W(70,"40 steps",2) ] },
+      { name: "Side Plank", tempo: "hold", rest: "0:30", cue: ["Elbow under shoulder, hips stacked and lifted", "If it reproduces the right-side pain, stop the set"],
+        sets: [ W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1) ] },
+      { name: "Seated Calf Raise", tempo: "2-2-1-0", rest: "1:00", cue: ["Bent knee, same setup as Day 1", "Protected work. Second time this week, that is the dose."],
+        sets: [ W(70,"20/leg",1), W(70,"20/leg",1), W(70,"20/leg",1) ] },
+],
+  },
+  { id: 'elp-cond-a', type: 'kb-metcon', category: 'Conditioning', block: 'elpaso-dec26', week: 1, slot: 'D', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP Conditioning A — Rower Intervals", duration: "~25 min", metconKind: 'forCompletion',
+    protocol: [
+      "Concept2 rower. Zero spinal load — this is the one that does not touch your back.",
+      "Warm up 5 min easy on the rower.",
+      "10 rounds: 250 m hard, then 90 seconds easy paddling.",
+      "Hard means hard — you should not want to talk. Easy means easy.",
+      "Write down the split for round 1 and round 10. The gap between them is the conditioning number we track.",
+      "Cool down 5 min easy."
+    ],
+    timer: { mode: 'stopwatch' }
+  },
+  { id: 'elp-cond-b', type: 'kb-metcon', category: 'Conditioning', block: 'elpaso-dec26', week: 1, slot: 'E', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP Conditioning B — Bike + Bag", duration: "~25 min", metconKind: 'forCompletion',
+    protocol: [
+      "Rogue fan bike and the heavy bag. Both self-limiting, neither loads your spine.",
+      "Warm up 5 min easy on the bike.",
+      "BLOCK 1 — bike, on the app timer: 8 rounds of 30 seconds all-out / 30 seconds easy.",
+      "Rest 3 minutes.",
+      "BLOCK 2 — heavy bag, on the gym's wall round timer: 5 rounds of 2 minutes / 1 minute rest.",
+      "Keep the hands up and the feet moving on the bag. Volume, not power.",
+      "Cool down 5 min easy."
+    ],
+    timer: { mode: 'interval', leadInSec: 10, workSec: 30, restSec: 30, rounds: 8, moves: ["Fan bike — all out"] }
   }
 ];
 // A stray comma in the list above leaves an empty slot, and one empty slot took the whole Home
