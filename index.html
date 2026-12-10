@@ -2018,7 +2018,7 @@ const SESSIONS = [
     exercises: [
       { name: "Back Squat", tempo: "3-0-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 165 = 45+10+5 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10 · 215 = 45+25+10+5 · 225 = 45+45", "In kg: 95=43 · 135=61 · 165=75 · 185=84 · 195=88 · 205=93 · 215=98 · 225=102", "Only 195 and 215 need a pair of 5s. Without them the ladder is 95 — 135 — 165 (25+25+10) — 185 — 205 — 225.", "Dec 8 you went 45-95-135-165-185-195-205, every one of them a clean five. The ladder starts at 195 now.", "The last three are the assessment — keep climbing while the bar moves clean", "Stop at the rung where you hit RIR 0-1. That number is your squat.", "If 215 moves clean, take 225 (45+45 per side) and stop there for the day"],
         sets: [ R(45,8), R(95,5), R(135,5), R(165,5), W(195,5,2), W(205,5,2), W(215,5,1) ] },
-      { name: "Leg Press", tempo: "2-0-1-0", rest: "2:00", cue: ["Calibrated Dec 8: you ran 230x12, 275x12, then 320x15 and the last set was the biggest — nowhere near done", "320 is the working load. Three sets of 12.", "Add weight the day all three sets go 12 clean, and log it the way you logged Dec 8 so the steps stay comparable", "No plate breakdown on this one — your Dec 8 entries went 230, 275, 320, which is +45 a step, and I cannot tell from that whether you were counting plates per side, plates total, or the number on the sled. Tell me which and I will put the plate math in."],
+      { name: "Leg Press", tempo: "2-0-1-0", rest: "2:00", cue: ["Calibrated Dec 8: you ran 230x12, 275x12, then 320x15 and the last set was the biggest — nowhere near done", "320 is the working load. Three sets of 12.", "Numbers here are TOTAL PLATE WEIGHT, sled not counted. Per side: 320 = 45+45+45+25", "Climb: 340 = 45+45+45+25+10 · 360 = 45+45+45+45 · 380 = 45+45+45+45+10 · 410 = 45+45+45+45+25", "In kg: 320=145 · 340=154 · 360=163 · 380=172 · 410=186", "Move up the day all three sets go 12 clean", "One thing about Dec 8: 275 does not split evenly — that is 137.5 a side, which no combination of 45s, 25s, 10s and 5s makes. Either one side carried an extra plate or that entry is a few pounds off. 230 and 320 both split clean."],
         sets: [ W(320,12,2), W(320,12,2), W(320,12,2) ] },
       { name: "Pull-Up", tempo: "2-0-1-0", rest: "1:15", cue: ["Bodyweight, full hang to chin over the bar", "Dec 8 you slotted five sets of four in right here, between the leg press and the hip thrust — keeping it", "Second pulling day of the week with D3. Add a rep where it is there, do not chase failure."],
         sets: [ W("Bodyweight",4,2), W("Bodyweight",4,2), W("Bodyweight",4,2), W("Bodyweight",4,2), W("Bodyweight",4,2) ] },
@@ -2116,7 +2116,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.9';
+const APP_VERSION = 'Iron Protocol v9.10';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
