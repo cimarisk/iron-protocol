@@ -2028,15 +2028,21 @@ const SESSIONS = [
         sets: [ W(40,"12/side",2), W(40,"12/side",2), W(40,"12/side",2) ] },
 ],
   },
-  { id: 'elp-w1-b', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'B', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D2 — Press Assessment", duration: "~60 min",
+  { id: 'elp-w1-b', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'B', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D2 — Press Assessment", duration: "~75 min",
     warmup: ["Foam roll ~3 min: upper back, lats","Arm circles — 15 each direction","Scapular pulls — 15","Empty bar bench — 15, then empty bar overhead press — 15"],
     exercises: [
+      { name: "Half-Kneeling Plate Halo", tempo: "slow", rest: "0:45", cue: ["One knee down, 25 lb plate, circle it around your head", "Half-kneeling on purpose — standing, you would arch the lower back to get it around", "5 one way then 5 the other is one set", "Primer, not a lift. It opens the shoulders for pressing and makes you brace."],
+        sets: [ W(25,"5/direction",2), W(25,"5/direction",2), W(25,"5/direction",2) ] },
       { name: "Bench Press", tempo: "2-1-1-0", rest: "3:00", cue: ["Per side: 95 = one 25 · 135 = one 45 · 155 = 45+10 · 175 = 45+10+10 · 185 = 45+25 · 195 = 45+25+5", "Climb while the bar moves clean, stop at RIR 0-1", "September 25 you benched 195. That is the mark. If 185 moves clean, take 195."],
         sets: [ R(45,10), R(95,5), R(135,5), W(155,5,2), W(175,5,2), W(185,5,1) ] },
       { name: "Barbell Overhead Press", tempo: "2-0-1-0", rest: "2:30", cue: ["Per side: 65 = one 10 · 95 = one 25 · 105 = 25+5 · 115 = one 35 · 125 = 25+10+5", "September 29 you pressed 125 for 8. Five at 125 is inside that, not a stretch.", "Standing, squeeze the glutes, do not lean back to finish the rep", "If 125 still moves, keep adding 10 until it does not"],
         sets: [ R(45,8), R(65,5), R(95,5), W(105,5,2), W(115,5,2), W(125,5,1) ] },
+      { name: "Kettlebell Half Get-Up", tempo: "slow", rest: "1:30", cue: ["Floor to tall-sit and back down. No lunge portion while the right side is still grumbling.", "Start on the BLUE bell. Move up through purple to green as it stops wobbling.", "Go by colour — the stamps on the purple, blue and white bells were not readable in the photos", "Eyes stay on the bell the whole way up and the whole way down", "Reps per side — log 2, not 4"],
+        sets: [ W("Blue bell","2/side",2), W("Blue bell","2/side",2), W("Blue bell","2/side",2) ] },
       { name: "Single-Arm DB Row", tempo: "1-1-1-0", rest: "1:30", cue: ["Flat bench: same-side knee and hand on the bench, other foot on the floor", "Their rack runs to 110 in 5 lb steps — 70, 75 and 80 are all there", "Reps per arm — log 10, not 20"],
         sets: [ W(70,"10/arm",2), W(75,"10/arm",2), W(80,"10/arm",2), W(80,"10/arm",1) ] },
+      { name: "GHD Back Extension", tempo: "3-0-2-0", rest: "1:30", cue: ["The Rogue GHD. Pads at the hips, feet locked in, bodyweight only.", "Down slow, up to a straight line — stop there, do not arch past it", "This is the direct answer to the back taking over when the core quits", "No load on this for several weeks. Control and reps first.", "GHD sit-ups stay off the list while the back is the weak link."],
+        sets: [ W("Bodyweight",10,2), W("Bodyweight",10,2), W("Bodyweight",10,1) ] },
       { name: "DB Biceps Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Strict standing, no swing, no body english", "Biceps are the weak point — this is a featured lift, not a finisher", "If you finish 12 with 3+ left, go up 5 lb next set"],
         sets: [ W(30,12,2), W(30,12,2), W(30,12,2) ] },
       { name: "Hammer Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Neutral grip, standing", "You ran 33 lb at RIR 2 in Bogota three weeks ago"],
@@ -2045,7 +2051,7 @@ const SESSIONS = [
         sets: [ W(20,15,2), W(20,15,2), W(20,15,2) ] },
 ],
   },
-  { id: 'elp-w1-c', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'C', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D3 — Deadlift Assessment", duration: "~60 min",
+  { id: 'elp-w1-c', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'C', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D3 — Deadlift Assessment", duration: "~70 min",
     warmup: ["Longest warm-up of the week — cold warehouse, heavy hinge, right side still grumbling","Foam roll ~5 min: hamstrings, glutes, lower back","Bodyweight hip hinge — 15","Glute bridge — 15","Empty bar RDL — 10, then bar deadlift — 10"],
     exercises: [
       { name: "Barbell Deadlift", tempo: "1-0-1-1", rest: "3:00", cue: ["Pull on the matted platform area — most of that floor is bare concrete", "Per side: 135 = one 45 · 185 = 45+25 · 205 = 45+25+10 · 225 = two 45s · 245 = 45+45+10", "September 26 you pulled 255. 245 for 5 is inside what you have already done.", "Stop at RIR 0-1. If the back rounds, that set was the last one."],
@@ -2054,6 +2060,8 @@ const SESSIONS = [
         sets: [ W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1) ] },
       { name: "Goblet Squat", tempo: "3-0-1-0", rest: "1:30", cue: ["One dumbbell held at the chest", "Spine-sparing counterweight to the pulling — upright torso, no forward lean"],
         sets: [ W(70,12,2), W(70,12,2), W(70,12,2) ] },
+      { name: "Half-Kneeling Bottoms-Up KB Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bell upside down, hand crushing the handle, press from half-kneeling", "Start on the BLUE bell — it runs at a fraction of your barbell press and still locks the whole trunk down", "The set ends when the bell wobbles, not when the shoulder quits", "Reps per side — log 6, not 12"],
+        sets: [ W("Blue bell","6/side",2), W("Blue bell","6/side",2), W("Blue bell","6/side",2) ] },
       { name: "Suitcase Carry", tempo: "walk", rest: "1:30", cue: ["One dumbbell, one side, stay square — do not lean away from it", "Grip finisher, goes after every pull is banked"],
         sets: [ W(70,"40 steps",2), W(70,"40 steps",2), W(70,"40 steps",2) ] },
       { name: "Side Plank", tempo: "hold", rest: "0:30", cue: ["Elbow under shoulder, hips stacked and lifted", "If it reproduces the right-side pain, stop the set"],
@@ -2106,7 +2114,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.6';
+const APP_VERSION = 'Iron Protocol v9.7';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
