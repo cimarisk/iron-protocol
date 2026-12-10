@@ -2016,7 +2016,7 @@ const SESSIONS = [
   { id: 'elp-w1-a', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'A', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D1 — Squat Assessment", duration: "~60 min",
     warmup: ["Longer than usual — the gym is an unheated warehouse","Foam roll ~5 min: quads, glutes, hips, lower back","Bodyweight squat — 15","Leg swings — 10 each way, front and side","Empty bar squat — 10, then 10 more"],
     exercises: [
-      { name: "Back Squat", tempo: "3-0-1-0", rest: "3:00", cue: ["Per side: 95 = one 25 · 135 = one 45 · 165 = 45+10+5 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+35", "The last three are the assessment — keep climbing while the bar moves clean", "Stop at the rung where you hit RIR 0-1. That number is your squat.", "First barbell squat since September — the ramp is there so you find out loaded, not cold"],
+      { name: "Back Squat", tempo: "3-0-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 165 = 45+10+5 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10 · 215 = 45+25+10+5 · 225 = 45+45", "In kg: 95=43 · 135=61 · 165=75 · 185=84 · 195=88 · 205=93 · 215=98 · 225=102", "Only 195 and 215 need a pair of 5s. Without them the ladder is 95 — 135 — 165 (25+25+10) — 185 — 205 — 225.", "The last three are the assessment — keep climbing while the bar moves clean", "Stop at the rung where you hit RIR 0-1. That number is your squat.", "First barbell squat since September — the ramp is there so you find out loaded, not cold"],
         sets: [ R(45,8), R(95,5), R(135,5), R(165,3), W(185,5,2), W(195,5,2), W(205,5,2) ] },
       { name: "Leg Press", tempo: "2-0-1-0", rest: "2:00", cue: ["New machine — this set is calibration, not a prescription", "Find a load that leaves about 2 reps and write down the plate count per side", "Next week it gets programmed off that number"],
         sets: [ W("calibrate",12,2), W("calibrate",12,2), W("calibrate",12,2) ] },
@@ -2033,11 +2033,11 @@ const SESSIONS = [
     exercises: [
       { name: "Half-Kneeling Plate Halo", tempo: "slow", rest: "0:45", cue: ["One knee down, 25 lb plate, circle it around your head", "Half-kneeling on purpose — standing, you would arch the lower back to get it around", "5 one way then 5 the other is one set", "Primer, not a lift. It opens the shoulders for pressing and makes you brace."],
         sets: [ W(25,"5/direction",2), W(25,"5/direction",2), W(25,"5/direction",2) ] },
-      { name: "Bench Press", tempo: "2-1-1-0", rest: "3:00", cue: ["Per side: 95 = one 25 · 135 = one 45 · 155 = 45+10 · 175 = 45+10+10 · 185 = 45+25 · 195 = 45+25+5", "Climb while the bar moves clean, stop at RIR 0-1", "September 25 you benched 195. That is the mark. If 185 moves clean, take 195."],
+      { name: "Bench Press", tempo: "2-1-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 155 = 45+10 · 175 = 45+10+10 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10", "In kg: 95=43 · 135=61 · 155=70 · 175=79 · 185=84 · 195=88 · 205=93", "Only 195 needs a pair of 5s. Without them go 185 then 205.", "Climb while the bar moves clean, stop at RIR 0-1", "September 25 you benched 195. That is the mark. If 185 moves clean, take 195."],
         sets: [ R(45,10), R(95,5), R(135,5), W(155,5,2), W(175,5,2), W(185,5,1) ] },
-      { name: "Barbell Overhead Press", tempo: "2-0-1-0", rest: "2:30", cue: ["Per side: 65 = one 10 · 95 = one 25 · 105 = 25+5 · 115 = one 35 · 125 = 25+10+5", "September 29 you pressed 125 for 8. Five at 125 is inside that, not a stretch.", "Standing, squeeze the glutes, do not lean back to finish the rep", "If 125 still moves, keep adding 10 until it does not"],
+      { name: "Barbell Overhead Press", tempo: "2-0-1-0", rest: "2:30", cue: ["Per side: 65 = 10 · 95 = 25 · 105 = 25+5 · 115 = 25+10 · 125 = 25+10+5 · 135 = 45 · 145 = 45+5", "In kg: 65=29 · 95=43 · 105=48 · 115=52 · 125=57 · 135=61 · 145=66", "105 and 125 need a pair of 5s. If the rack has none: 95 — 115 (25+10) — 135 (one 45). Take 115 for the top set and 135 if it moves.", "September 29 you pressed 125 for 8. Five at 125 is inside that, not a stretch.", "Standing, squeeze the glutes, do not lean back to finish the rep", "If 125 still moves, keep adding 10 until it does not"],
         sets: [ R(45,8), R(65,5), R(95,5), W(105,5,2), W(115,5,2), W(125,5,1) ] },
-      { name: "Kettlebell Half Get-Up", tempo: "slow", rest: "1:30", cue: ["Floor to tall-sit and back down. No lunge portion while the right side is still grumbling.", "Start on the BLUE bell. Move up through purple to green as it stops wobbling.", "Go by colour — the stamps on the purple, blue and white bells were not readable in the photos", "Eyes stay on the bell the whole way up and the whole way down", "Reps per side — log 2, not 4"],
+      { name: "Kettlebell Half Get-Up", tempo: "slow", rest: "1:30", cue: ["Floor to tall-sit and back down. No lunge portion while the right side is still grumbling.", "Start on the BLUE bell. Move up through purple to green as it stops wobbling.", "Bells: pink 8 kg / 18 lb and green 24 kg / 53 lb are stamped and confirmed. By the standard colour code the rest run blue 12 kg / 26 lb, purple 20 kg / 44 lb, orange 28 kg / 62 lb, white 40 kg / 88 lb — those stamps were not readable, so read the bell before you trust it.", "Go by colour — the stamps on the purple, blue and white bells were not readable in the photos", "Eyes stay on the bell the whole way up and the whole way down", "Reps per side — log 2, not 4"],
         sets: [ W("Blue bell","2/side",2), W("Blue bell","2/side",2), W("Blue bell","2/side",2) ] },
       { name: "Single-Arm DB Row", tempo: "1-1-1-0", rest: "1:30", cue: ["Flat bench: same-side knee and hand on the bench, other foot on the floor", "Their rack runs to 110 in 5 lb steps — 70, 75 and 80 are all there", "Reps per arm — log 10, not 20"],
         sets: [ W(70,"10/arm",2), W(75,"10/arm",2), W(80,"10/arm",2), W(80,"10/arm",1) ] },
@@ -2054,13 +2054,13 @@ const SESSIONS = [
   { id: 'elp-w1-c', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'C', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D3 — Deadlift Assessment", duration: "~70 min",
     warmup: ["Longest warm-up of the week — cold warehouse, heavy hinge, right side still grumbling","Foam roll ~5 min: hamstrings, glutes, lower back","Bodyweight hip hinge — 15","Glute bridge — 15","Empty bar RDL — 10, then bar deadlift — 10"],
     exercises: [
-      { name: "Barbell Deadlift", tempo: "1-0-1-1", rest: "3:00", cue: ["Pull on the matted platform area — most of that floor is bare concrete", "Per side: 135 = one 45 · 185 = 45+25 · 205 = 45+25+10 · 225 = two 45s · 245 = 45+45+10", "September 26 you pulled 255. 245 for 5 is inside what you have already done.", "Stop at RIR 0-1. If the back rounds, that set was the last one."],
+      { name: "Barbell Deadlift", tempo: "1-0-1-1", rest: "3:00", cue: ["Pull on the matted platform area — most of that floor is bare concrete", "Per side: 135 = 45 · 185 = 45+25 · 205 = 45+25+10 · 225 = 45+45 · 245 = 45+45+10 · 255 = 45+45+10+5 · 265 = 45+45+10+10", "In kg: 135=61 · 185=84 · 205=93 · 225=102 · 245=111 · 255=116 · 265=120", "September 26 you pulled 255. 245 for 5 is inside what you have already done.", "Stop at RIR 0-1. If the back rounds, that set was the last one."],
         sets: [ R(135,5), R(185,3), R(205,3), W(225,5,2), W(245,5,1) ] },
       { name: "Pull-Up", tempo: "2-0-1-0", rest: "2:00", cue: ["Bodyweight, full hang to chin over the bar", "Dec 8 you ran 5 sets of 4 and called it strong — same again, add a rep where it is there"],
         sets: [ W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1) ] },
       { name: "Goblet Squat", tempo: "3-0-1-0", rest: "1:30", cue: ["One dumbbell held at the chest", "Spine-sparing counterweight to the pulling — upright torso, no forward lean"],
         sets: [ W(70,12,2), W(70,12,2), W(70,12,2) ] },
-      { name: "Half-Kneeling Bottoms-Up KB Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bell upside down, hand crushing the handle, press from half-kneeling", "Start on the BLUE bell — it runs at a fraction of your barbell press and still locks the whole trunk down", "The set ends when the bell wobbles, not when the shoulder quits", "Reps per side — log 6, not 12"],
+      { name: "Half-Kneeling Bottoms-Up KB Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bell upside down, hand crushing the handle, press from half-kneeling", "Start on the BLUE bell — it runs at a fraction of your barbell press and still locks the whole trunk down", "Bells: pink 8 kg / 18 lb and green 24 kg / 53 lb are stamped and confirmed. By the standard colour code the rest run blue 12 kg / 26 lb, purple 20 kg / 44 lb, orange 28 kg / 62 lb, white 40 kg / 88 lb — those stamps were not readable, so read the bell before you trust it.", "The set ends when the bell wobbles, not when the shoulder quits", "Reps per side — log 6, not 12"],
         sets: [ W("Blue bell","6/side",2), W("Blue bell","6/side",2), W("Blue bell","6/side",2) ] },
       { name: "Suitcase Carry", tempo: "walk", rest: "1:30", cue: ["One dumbbell, one side, stay square — do not lean away from it", "Grip finisher, goes after every pull is banked"],
         sets: [ W(70,"40 steps",2), W(70,"40 steps",2), W(70,"40 steps",2) ] },
@@ -2114,7 +2114,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.7';
+const APP_VERSION = 'Iron Protocol v9.8';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
@@ -2405,20 +2405,24 @@ const BAR_LB = 45;
 // app calls 185 actually weigh 183.2, so the screen would be lying and the logged
 // progression would drift. 20 kg plates are for the farmer's carry, not the bar.
 const PLATES_PER_SIDE = [
-  { lb: 45,  n: 10 },
-  { lb: 35,  n: 2 },
+  { lb: 45,  n: 6 },
   { lb: 25,  n: 2 },
-  { lb: 10,  n: 1 },
+  { lb: 10,  n: 2 },
   { lb: 5,   n: 2 },
-  { lb: 2.5, n: 2 },
 ];
+// El Paso (Hybrid Fitness), set Dec 10 2026 on Dan's own count: he has seen 45s, 25s and 10s,
+// thinks there are 5s, and has seen NO 35s. So 35s and 2.5s are out. The 5s are kept because
+// without them the squat and press ladders lose their half-steps, but every cue that needs a 5
+// says so and gives the no-5s ladder beside it. La Paz counts are in the git history.
 
 // Lifts loaded on a straight 45 lb bar with equal plates each side.
 // Anything NOT on this list gets no plate math at all — a wrong number is worse
 // than no number. Landmine, hack sled, leg press and dumbbells stay off it.
 const BARBELL_LIFTS = [
   'Barbell Back Squat',
+  'Back Squat',
   'Barbell Bench Press',
+  'Bench Press',
   'Barbell Deadlift',
   'Barbell Overhead Press',
   'Romanian Deadlift',
@@ -2608,7 +2612,7 @@ function lastTimeFor(ses, exName) {
   // A logged weight is stored as a bare number of pounds — write it the way the plan writes weights.
   let wTxt;
   if (out.logged) { const p = loadParts(out.w, out.kg, out.plan); wTxt = (/[a-z]/i.test(p.main) ? p.main : p.main + ' lb') + (p.sub ? ' · ' + p.sub : ''); }
-  else wTxt = typeof out.w === 'number' ? out.w + ' lb' : String(out.w);
+  else wTxt = typeof out.w === 'number' ? out.w + ' lb \u00b7 ' + num1(lbToKg(out.w)) + ' kg' : loadLine(out.w, null, out.w);
   return wTxt + ' \u00d7 ' + out.r;
 }
 
@@ -3241,7 +3245,7 @@ function renderStrength(ses, app) {
       // The plan as a sentence, and what this set is expected to be right now (see targetFor).
       const repsStr = typeof s.r === 'string' ? s.r : `${s.r}${s.perSide ? '/side' : ''}`;
       const rirStr = (s.rir !== '—' && s.rir != null) ? `, RIR ${s.rir}` : '';
-      const wTxt = s.w === 'BW' ? 'bodyweight' : (typeof s.w === 'number' ? `${s.w} lb` : s.w);
+      const wTxt = s.w === 'BW' ? 'bodyweight' : (typeof s.w === 'number' ? `${s.w} lb \u00b7 ${num1(lbToKg(s.w))} kg` : loadLine(s.w, null, s.w));
       const tgt = targetFor(ex, eIdx, sIdx, ssState);
       const carried = tgt.carried && !setResolved(ss);
 
@@ -3499,7 +3503,7 @@ function renderRestDock(ses, ssState, info) {
   const nextTxt = nextSet
     ? (nt.carried
         ? `${loadLine(nt.w, nt.kg, nextSet.w)} × ${repsText(nt.r, nextSet)}`
-        : `${nextSet.w}${typeof nextSet.w === 'number' ? ' lb' : ''} × ${nextSet.r}${nextSet.perSide ? '/side' : ''}`)
+        : `${typeof nextSet.w === 'number' ? nextSet.w + ' lb \u00b7 ' + num1(lbToKg(nextSet.w)) + ' kg' : loadLine(nextSet.w, null, nextSet.w)} × ${nextSet.r}${nextSet.perSide ? '/side' : ''}`)
     : 'Exercise complete';
   const dock = document.createElement('div');
   dock.className = 'rest-dock';
@@ -3559,7 +3563,7 @@ function loadParts(w, kg, planW) {
   const planKg = typeof planW === 'string' && /kg/i.test(planW);
   const hasKg = kg != null && kg !== '';
   const bare = !planKg && !hasKg && (typeof planW === 'number' || /^\s*\d+(?:\.\d+)?\s*$/.test(String(planW)));
-  return { main: bare ? num1(lb) : num1(lb) + ' lb', sub: hasKg ? kg + ' kg' : (planKg ? num1(lbToKg(lb)) + ' kg' : '') };
+  return { main: bare ? num1(lb) : num1(lb) + ' lb', sub: hasKg ? kg + ' kg' : num1(lbToKg(lb)) + ' kg' };
 }
 const loadLine = (w, kg, planW) => { const p = loadParts(w, kg, planW); return p.sub ? p.main + ' · ' + p.sub : p.main; };
 
