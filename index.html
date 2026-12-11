@@ -2016,8 +2016,8 @@ const SESSIONS = [
   { id: 'elp-w1-a', type: 'gym', category: 'Gym', block: 'elpaso-dec26', week: 1, slot: 'A', wkStart: '2026-12-07', wkEnd: '2026-12-13', title: "EP W1 D1 — Squat Assessment", duration: "~70 min",
     warmup: ["Longer than usual — the gym is an unheated warehouse","Foam roll ~5 min: quads, glutes, hips, lower back","Bodyweight squat — 15","Leg swings — 10 each way, front and side","Empty bar squat — 10, then 10 more"],
     exercises: [
-      { name: "Back Squat", tempo: "3-0-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 165 = 45+10+5 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10 · 215 = 45+25+10+5 · 225 = 45+45", "In kg: 95=43 · 135=61 · 165=75 · 185=84 · 195=88 · 205=93 · 215=98 · 225=102", "Only 195 and 215 need a pair of 5s. Without them the ladder is 95 — 135 — 165 (25+25+10) — 185 — 205 — 225.", "Dec 8 you went 45-95-135-165-185-195-205, every one of them a clean five. The ladder starts at 195 now.", "The last three are the assessment — keep climbing while the bar moves clean", "Stop at the rung where you hit RIR 0-1. That number is your squat.", "If 215 moves clean, take 225 (45+45 per side) and stop there for the day"],
-        sets: [ R(45,8), R(95,5), R(135,5), R(165,5), W(195,5,2), W(205,5,2), W(215,5,1) ] },
+      { name: "Back Squat", tempo: "3-0-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 165 = 45+10+5 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10 · 215 = 45+25+10+5 · 225 = 45+45", "In kg: 95=43 · 135=61 · 165=75 · 185=84 · 195=88 · 205=93 · 215=98 · 225=102", "Warm-ups per side: 115 = 25+10 · 165 = 45+10+5. Only 195 and 215 need a pair of 5s.", "Dec 8 you went 45-95-135-165-185-195-205, every one of them a clean five. The ladder starts at 195 now.", "The last three are the assessment — keep climbing while the bar moves clean", "Stop at the rung where you hit RIR 0-1. That number is your squat.", "If 215 moves clean, take 225 (45+45 per side) and stop there for the day"],
+        sets: [ R(45,8), R(115,5), R(165,3), W(195,5,2), W(205,5,2), W(215,5,1) ] },
       { name: "Leg Press", tempo: "2-0-1-0", rest: "2:00", cue: ["Calibrated Dec 8: you ran 230x12, 275x12, then 320x15 and the last set was the biggest — nowhere near done", "320 is the working load. Three sets of 12.", "Numbers here are TOTAL PLATE WEIGHT, sled not counted. Per side: 320 = 45+45+45+25", "Climb: 340 = 45+45+45+25+10 · 360 = 45+45+45+45 · 380 = 45+45+45+45+10 · 410 = 45+45+45+45+25", "In kg: 320=145 · 340=154 · 360=163 · 380=172 · 410=186", "Move up the day all three sets go 12 clean", "One thing about Dec 8: 275 does not split evenly — that is 137.5 a side, which no combination of 45s, 25s, 10s and 5s makes. Either one side carried an extra plate or that entry is a few pounds off. 230 and 320 both split clean."],
         sets: [ W(320,12,2), W(320,12,2), W(320,12,2) ] },
       { name: "Pull-Up", tempo: "2-0-1-0", rest: "1:15", cue: ["Bodyweight, full hang to chin over the bar", "Dec 8 you slotted five sets of four in right here, between the leg press and the hip thrust — keeping it", "Second pulling day of the week with D3. Add a rep where it is there, do not chase failure."],
@@ -2035,20 +2035,20 @@ const SESSIONS = [
     exercises: [
       { name: "Half-Kneeling Plate Halo", tempo: "slow", rest: "0:45", cue: ["One knee down, 25 lb plate, circle it around your head", "Half-kneeling on purpose — standing, you would arch the lower back to get it around", "5 one way then 5 the other is one set", "Primer, not a lift. It opens the shoulders for pressing and makes you brace."],
         sets: [ W(25,"5/direction",2), W(25,"5/direction",2), W(25,"5/direction",2) ] },
-      { name: "Bench Press", tempo: "2-1-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 155 = 45+10 · 175 = 45+10+10 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10", "In kg: 95=43 · 135=61 · 155=70 · 175=79 · 185=84 · 195=88 · 205=93", "Only 195 needs a pair of 5s. Without them go 185 then 205.", "Climb while the bar moves clean, stop at RIR 0-1", "September 25 you benched 195. That is the mark. If 185 moves clean, take 195."],
-        sets: [ R(45,10), R(95,5), R(135,5), W(155,5,2), W(175,5,2), W(185,5,1) ] },
-      { name: "Barbell Overhead Press", tempo: "2-0-1-0", rest: "2:30", cue: ["Per side: 65 = 10 · 95 = 25 · 105 = 25+5 · 115 = 25+10 · 125 = 25+10+5 · 135 = 45 · 145 = 45+5", "In kg: 65=29 · 95=43 · 105=48 · 115=52 · 125=57 · 135=61 · 145=66", "105 and 125 need a pair of 5s. If the rack has none: 95 — 115 (25+10) — 135 (one 45). Take 115 for the top set and 135 if it moves.", "September 29 you pressed 125 for 8. Five at 125 is inside that, not a stretch.", "Standing, squeeze the glutes, do not lean back to finish the rep", "If 125 still moves, keep adding 10 until it does not"],
-        sets: [ R(45,8), R(65,5), R(95,5), W(105,5,2), W(115,5,2), W(125,5,1) ] },
+      { name: "DB Biceps Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Strict standing, no swing, no body english", "Biceps are the weak point — this is a featured lift, not a finisher", "If you finish 12 with 3+ left, go up 5 lb next set"],
+        sets: [ W(30,12,2), W(30,12,2), W(30,12,2) ] },
+      { name: "Hammer Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Neutral grip, standing", "You ran 33 lb at RIR 2 in Bogota three weeks ago"],
+        sets: [ W(35,10,2), W(35,10,2), W(35,10,2) ] },
+      { name: "Bench Press", tempo: "2-1-1-0", rest: "3:00", cue: ["Per side: 95 = 25 · 135 = 45 · 155 = 45+10 · 175 = 45+10+10 · 185 = 45+25 · 195 = 45+25+5 · 205 = 45+25+10", "In kg: 95=43 · 135=61 · 155=70 · 175=79 · 185=84 · 195=88 · 205=93", "Only 195 needs a pair of 5s. Without them go 185 then 205.", "Dec 10 you did 205 x 6 and called it not grinding. 205 is a working weight now, not a top set.", "Stop one to two short on the first two. Last set, keep going until the bar slows."],
+        sets: [ R(45,10), R(95,5), R(135,5), W(195,5,2), W(205,5,2), W(215,5,1) ] },
+      { name: "Barbell Overhead Press", tempo: "2-0-1-0", rest: "2:30", cue: ["Per side: 65 = 10 · 95 = 25 · 105 = 25+5 · 115 = 25+10 · 125 = 25+10+5 · 135 = 45 · 145 = 45+5", "In kg: 65=29 · 95=43 · 105=48 · 115=52 · 125=57 · 135=61 · 145=66", "105 and 125 need a pair of 5s. If the rack has none: 95 — 115 (25+10) — 135 (one 45). Take 115 for the top set and 135 if it moves.", "Dec 10 you finished at 145 x 5 with nothing left. That is your five-rep max, so 135 and 145 are working weights now.", "Standing, squeeze the glutes, do not lean back to finish the rep", "155 is the next loadable rung. Last set, go until the bar slows."],
+        sets: [ R(45,8), R(65,5), R(95,5), W(135,5,2), W(145,5,2), W(155,5,1) ] },
       { name: "Kettlebell Half Get-Up", tempo: "slow", rest: "1:30", cue: ["Floor to tall-sit and back down. No lunge portion while the right side is still grumbling.", "Start on the BLUE bell. Move up through purple to green as it stops wobbling.", "Bells: pink 8 kg / 18 lb and green 24 kg / 53 lb are stamped and confirmed. By the standard colour code the rest run blue 12 kg / 26 lb, purple 20 kg / 44 lb, orange 28 kg / 62 lb, white 40 kg / 88 lb — those stamps were not readable, so read the bell before you trust it.", "Go by colour — the stamps on the purple, blue and white bells were not readable in the photos", "Eyes stay on the bell the whole way up and the whole way down", "Reps per side — log 2, not 4"],
         sets: [ W("Blue bell","2/side",2), W("Blue bell","2/side",2), W("Blue bell","2/side",2) ] },
       { name: "Single-Arm DB Row", tempo: "1-1-1-0", rest: "1:30", cue: ["Flat bench: same-side knee and hand on the bench, other foot on the floor", "Their rack runs to 110 in 5 lb steps — 70, 75 and 80 are all there", "Reps per arm — log 10, not 20"],
         sets: [ W(70,"10/arm",2), W(75,"10/arm",2), W(80,"10/arm",2), W(80,"10/arm",1) ] },
       { name: "GHD Back Extension", tempo: "3-0-2-0", rest: "1:30", cue: ["The Rogue GHD. Pads at the hips, feet locked in, bodyweight only.", "Down slow, up to a straight line — stop there, do not arch past it", "This is the direct answer to the back taking over when the core quits", "No load on this for several weeks. Control and reps first.", "GHD sit-ups stay off the list while the back is the weak link."],
         sets: [ W("Bodyweight",10,2), W("Bodyweight",10,2), W("Bodyweight",10,1) ] },
-      { name: "DB Biceps Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Strict standing, no swing, no body english", "Biceps are the weak point — this is a featured lift, not a finisher", "If you finish 12 with 3+ left, go up 5 lb next set"],
-        sets: [ W(30,12,2), W(30,12,2), W(30,12,2) ] },
-      { name: "Hammer Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Neutral grip, standing", "You ran 33 lb at RIR 2 in Bogota three weeks ago"],
-        sets: [ W(35,10,2), W(35,10,2), W(35,10,2) ] },
       { name: "Lateral Raise", tempo: "2-0-1-0", rest: "1:00", cue: ["Slight elbow bend, no swing", "You had 3 reps left at 16.5 lb — this is the step up"],
         sets: [ W(20,15,2), W(20,15,2), W(20,15,2) ] },
 ],
@@ -2057,7 +2057,7 @@ const SESSIONS = [
     warmup: ["Longest warm-up of the week — cold warehouse, heavy hinge, right side still grumbling","Foam roll ~5 min: hamstrings, glutes, lower back","Bodyweight hip hinge — 15","Glute bridge — 15","Empty bar RDL — 10, then bar deadlift — 10"],
     exercises: [
       { name: "Barbell Deadlift", tempo: "1-0-1-1", rest: "3:00", cue: ["Pull on the matted platform area — most of that floor is bare concrete", "Per side: 135 = 45 · 185 = 45+25 · 205 = 45+25+10 · 225 = 45+45 · 245 = 45+45+10 · 255 = 45+45+10+5 · 265 = 45+45+10+10", "In kg: 135=61 · 185=84 · 205=93 · 225=102 · 245=111 · 255=116 · 265=120", "September 26 you pulled 255. 245 for 5 is inside what you have already done.", "Stop at RIR 0-1. If the back rounds, that set was the last one."],
-        sets: [ R(135,5), R(185,3), R(205,3), W(225,5,2), W(245,5,1) ] },
+        sets: [ R(135,5), R(185,3), R(205,3), W(225,5,2), W(245,5,2), W(265,5,1) ] },
       { name: "Pull-Up", tempo: "2-0-1-0", rest: "2:00", cue: ["Bodyweight, full hang to chin over the bar", "Dec 8 you ran 5 sets of 4 and called it strong — same again, add a rep where it is there"],
         sets: [ W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1) ] },
       { name: "Goblet Squat", tempo: "3-0-1-0", rest: "1:30", cue: ["One dumbbell held at the chest", "Spine-sparing counterweight to the pulling — upright torso, no forward lean"],
@@ -2116,7 +2116,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.10';
+const APP_VERSION = 'Iron Protocol v9.11';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
@@ -3937,7 +3937,8 @@ function startRestForEx(eIdx, ex, setData) {
     m = rest.match(/(\d+)\s*(min|sec)/i);
     if (m) seconds = parseInt(m[1]) * (m[2].toLowerCase().startsWith('m') ? 60 : 1);
   }
-  if (setData && setData.t === 'ramp') seconds = Math.min(seconds, 60);
+  // Warm-up rests are NOT capped: the watch counts the full prescribed rest, and Dan uses
+  // the PWA timer as his cue to hit lap. Shortening is his call on the floor, not the app's.
   if (seconds > 0) {
     ssState.restEx = eIdx;
     ssState.restEndTs = Date.now() + seconds * 1000;
