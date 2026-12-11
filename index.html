@@ -2116,7 +2116,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.11';
+const APP_VERSION = 'Iron Protocol v9.12';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
@@ -2410,7 +2410,7 @@ const PLATES_PER_SIDE = [
   { lb: 45,  n: 6 },
   { lb: 25,  n: 2 },
   { lb: 10,  n: 2 },
-  { lb: 5,   n: 2 },
+  { lb: 5,   n: 1 },
 ];
 // El Paso (Hybrid Fitness), set Dec 10 2026 on Dan's own count: he has seen 45s, 25s and 10s,
 // thinks there are 5s, and has seen NO 35s. So 35s and 2.5s are out. The 5s are kept because
@@ -2704,6 +2704,150 @@ function todayStr() { return ymd(new Date()); }
 // ============================================================
 const CARDIO_TARGET = 3;            // cardio sessions per week (any type counts)
 const CARDIO_TYPES = ['Walk', 'Ruck', 'Bike', 'Row', 'Other'];
+
+// ============================================================================
+// WENDLER 5/3/1 — block 'wendler-dec26', 16 weeks / 4 cycles, generated.
+// Written Dec 11 2026. Six sets per barbell lift: three ramp-up warm-ups at
+// 40/50/60% of Training Max, then three work sets. The LAST work set of every
+// main lift is open-ended ("5+", "3+", "1+") — keep going until the bar slows.
+// Deload weeks (4, 8, 12, 16) have no open-ended set at all.
+//
+// Training Max is 95% of the estimated 1RM, NOT the 90% Wendler prints. His
+// maxes are estimated off sets stopped short of failure, and those estimates
+// already sit under a tested max — taking 90% of an estimate discounts twice.
+// At 90% the whole of cycle 1 landed at or below what he was already lifting.
+//
+// TM climbs 10 lb per cycle on ALL FOUR lifts, not the stock 5 lb upper /
+// 10 lb lower. With 10 lb the smallest total jump his plates allow, a 5 lb
+// bump on bench and press rounded away to nothing and cycle 2 came out a
+// carbon copy of cycle 1 on both lifts. 10 clears the grid.
+//
+// DEADLIFT TM IS PROVISIONAL — he has not run a Day 3 yet. 265 is set so
+// week 1 tops out at 225, inside what he has already pulled. The week 1
+// open-ended set recalibrates it: see the cue on that session.
+// ============================================================================
+const W531_TM0  = { squat: 248, bench: 237, press: 159, dead: 265 };
+const W531_BUMP = 10;
+const W531_WEEKS = [
+  { pct: [0.65, 0.75, 0.85], reps: ['5', '5', '5+'], tag: '5/5/5+' },
+  { pct: [0.70, 0.80, 0.90], reps: ['3', '3', '3+'], tag: '3/3/3+' },
+  { pct: [0.75, 0.85, 0.95], reps: ['5', '3', '1+'], tag: '5/3/1+' },
+  { pct: [0.40, 0.50, 0.60], reps: ['5', '5', '5'],  tag: 'deload' },
+];
+const W531_WARM = [[0.40, 5], [0.50, 5], [0.60, 3]];
+
+function w531Side(total) {
+  let rem = (total - 45) / 2; const out = [];
+  for (const p of PLATES_PER_SIDE) {
+    let used = 0;
+    while (rem >= p.lb - 1e-9 && used < p.n) { out.push(p.lb); rem = +(rem - p.lb).toFixed(3); used++; }
+  }
+  return Math.abs(rem) < 1e-9 ? out : null;
+}
+function w531Loadable(total) {
+  if (total < 45) return false;
+  const per = (total - 45) / 2;
+  return Number.isInteger(per) && w531Side(total) !== null;
+}
+// Nearest load he can actually build. Ties go DOWN — never round a prescription up.
+function w531Round(target) {
+  const t = Math.round(target);
+  for (let d = 0; d <= 60; d++) { if (w531Loadable(t - d)) return t - d; if (w531Loadable(t + d)) return t + d; }
+  return null;
+}
+const w531Kg = lb => Math.round(lb * 0.45359237 * 10) / 10;
+// "165 = 45+10+5 (75 kg)" — the line that means he never does math on the floor.
+function w531PlateLine(loads) {
+  return loads.map(v => { const s = w531Side(v); return s ? `${v} lb = ${s.join('+')} per side · ${w531Kg(v)} kg` : `${v} lb`; }).join('  ·  ');
+}
+function w531Sets(tm, wk) {
+  const W = W531_WEEKS[wk % 4];
+  const work = W.pct.map((p, i) => { const v = w531Round(tm * p); return { t: 'work', w: v, r: W.reps[i], rir: String(W.reps[i]).endsWith('+') ? 0 : 2 }; });
+  const workLoads = W.pct.map(p => w531Round(tm * p));
+  // A deload week runs at 40/50/60% — the SAME percentages as the warm-up ladder. Bolting a
+  // warm-up onto it would have him lift the identical three loads twice for no reason, so a
+  // deload is three sets, not six. That is what makes it a deload.
+  if ((wk % 4) === 3) return { sets: work, loads: [], workLoads, tag: W.tag, deload: true };
+  const warmLoads = W531_WARM.map(([p]) => w531Round(tm * p));
+  const warm = W531_WARM.map(([p, r], i) => R(warmLoads[i], r));
+  return { sets: [...warm, ...work], loads: warmLoads, workLoads, tag: W.tag, deload: false };
+}
+function w531Main(name, tempo, rest, tm, wk, extra) {
+  const b = w531Sets(tm, wk);
+  const cue = [];
+  if (b.deload) {
+    cue.push(w531PlateLine(b.workLoads) + '   ← three sets, 5 reps each. No warm-up ladder: these ARE the warm-up weights.');
+    cue.push('Deload week. Nothing here is meant to be hard — no open-ended set, leave every rep in the tank. Three sets and you are done.');
+  } else {
+    cue.push(w531PlateLine(b.loads) + '   ← warm-ups, 5 / 5 / 3');
+    cue.push(w531PlateLine(b.workLoads) + '   ← work sets, ' + b.tag);
+    cue.push('First two work sets: stop one to two reps short. LAST SET: keep going until the bar slows. That rep count is the whole point of the week.');
+  }
+  return { name, tempo, rest, cue: cue.concat(extra || []), sets: b.sets };
+}
+
+(function buildW531() {
+  const START = new Date(Date.UTC(2026, 11, 14));           // Mon Dec 14 2026
+  const iso = d => d.toISOString().slice(0, 10);
+  const wkDates = w => {
+    const a = new Date(START.getTime() + (w - 1) * 7 * 86400000);
+    return { wkStart: iso(a), wkEnd: iso(new Date(a.getTime() + 6 * 86400000)) };
+  };
+  const ACC = {
+    legPress:  { name: "Leg Press", tempo: "2-0-1-0", rest: "2:00", cue: ["TOTAL PLATE WEIGHT, sled not counted. Per side: 320 = 45+45+45+25 · 145 kg", "Climb when all three sets go 12 clean: 340 (154 kg) · 360 (163 kg) · 380 (172 kg) · 410 (186 kg)"], sets: [W(320,12,2), W(320,12,2), W(320,12,2)] },
+    pullUp5:   { name: "Pull-Up", tempo: "2-0-1-0", rest: "1:15", cue: ["Bodyweight, full hang to chin over the bar", "Add a rep where it is there. Do not chase failure — this is the second pulling day of the week."], sets: [W("Bodyweight",4,2), W("Bodyweight",4,2), W("Bodyweight",4,2), W("Bodyweight",4,2), W("Bodyweight",4,2)] },
+    hipThrust: { name: "Machine Hip Thrust", tempo: "2-1-1-1", rest: "1:30", cue: ["Their hip thrust machine. 100 lb / 45 kg to start.", "Squeeze at the top. Do not arch the lower back to get higher.", "Garmin files this as Weighted Hip Raise"], sets: [W(100,15,2), W(100,15,2), W(100,15,2)] },
+    calf:      { name: "Seated Calf Raise", tempo: "2-2-1-0", rest: "1:00", cue: ["Bent knee — soleus work, knee stays bent", "90 lb / 41 kg = TWO 45s TOTAL on the machine, not per side. 105 cost you the set on Dec 8.", "Ceiling for this block is 95. Protected work, three sets, every time."], sets: [W(90,15,0), W(90,15,0), W(90,15,0)] },
+    pallof:    { name: "Pallof Press", tempo: "2-1-2-0", rest: "0:45", cue: ["Standing, side-on to the cable, press straight out and resist the twist", "Start at 40 lb / 18 kg. The set ends when your ribs flare or you rotate.", "This is the piece that keeps getting cut by the clock. Do not cut it twice."], sets: [W(40,"12/side",2), W(40,"12/side",2), W(40,"12/side",2)] },
+    halo:      { name: "Half-Kneeling Plate Halo", tempo: "slow", rest: "0:45", cue: ["One knee down, 25 lb / 11 kg plate, circle it around your head", "5 one way then 5 the other is one set", "Primer, not a lift. Opens the shoulders and makes you brace."], sets: [W(25,"5/direction",2), W(25,"5/direction",2), W(25,"5/direction",2)] },
+    curl:      { name: "DB Biceps Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["FIRST real lift of the day, on purpose — arms are no longer trained at minute 95", "Strict standing. No swing, no body english.", "35 lb / 16 kg. Dec 10 you ran 35 x 10/10/8 at RIR 2 — that is the working load now.", "Finish 12 with 3+ left on all three sets and go up 5 lb next week"], sets: [W(35,10,2), W(35,10,2), W(35,10,2)] },
+    hammer:    { name: "Hammer Curl", tempo: "2-0-1-0", rest: "1:30", cue: ["Neutral grip, standing", "35 lb / 16 kg"], sets: [W(35,10,2), W(35,10,2), W(35,10,2)] },
+    getUp:     { name: "Kettlebell Half Get-Up", tempo: "slow", rest: "1:30", cue: ["Floor to tall-sit and back down. No lunge portion.", "BLUE bell to start — 12 kg / 26 lb by the colour code. Move up through purple (20 kg / 44 lb) to green (24 kg / 53 lb).", "Only pink (8 kg / 18 lb) and green (24 kg / 53 lb) are stamped and confirmed — read the bell before you trust the colour.", "Eyes on the bell the whole way up and down. Reps per side — log 2, not 4."], sets: [W("Blue bell","2/side",2), W("Blue bell","2/side",2), W("Blue bell","2/side",2)] },
+    row:       { name: "Single-Arm DB Row", tempo: "1-1-1-0", rest: "1:30", cue: ["Flat bench, same-side knee and hand down", "Dec 10 you ran 70 then 75 for the rest. Start at 75 lb / 34 kg.", "Their rack runs to 110 lb in 5 lb steps. Reps per arm — log 10, not 20."], sets: [W(75,"10/arm",2), W(80,"10/arm",2), W(80,"10/arm",1)] },
+    ghd:       { name: "GHD Back Extension", tempo: "3-0-2-0", rest: "1:30", cue: ["Rogue GHD. Pads at the hips, feet locked, bodyweight only.", "Down slow, up to a straight line — stop there, do not arch past it", "The direct answer to the back taking over when the core quits", "No load for several weeks. GHD sit-ups stay off the list."], sets: [W("Bodyweight",10,2), W("Bodyweight",10,2), W("Bodyweight",10,1)] },
+    lateral:   { name: "Lateral Raise", tempo: "2-0-1-0", rest: "1:00", cue: ["Slight elbow bend, no swing", "20 lb / 9 kg"], sets: [W(20,15,2), W(20,15,2), W(20,15,2)] },
+    pullUpD3:  { name: "Pull-Up", tempo: "2-0-1-0", rest: "2:00", cue: ["Bodyweight, full hang to chin over the bar", "Five sets. Add a rep where it is there."], sets: [W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1), W("Bodyweight","4-5",1)] },
+    goblet:    { name: "Goblet Squat", tempo: "3-0-1-0", rest: "1:30", cue: ["One dumbbell at the chest. 70 lb / 32 kg.", "Spine-sparing counterweight to the pulling — upright torso, no forward lean"], sets: [W(70,12,2), W(70,12,2), W(70,12,2)] },
+    buPress:   { name: "Half-Kneeling Bottoms-Up KB Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bell upside down, hand crushing the handle, press from half-kneeling", "BLUE bell — 12 kg / 26 lb. Runs at a fraction of your barbell press and still locks the whole trunk down.", "The set ends when the bell wobbles, not when the shoulder quits", "Reps per side — log 6, not 12"], sets: [W("Blue bell","6/side",2), W("Blue bell","6/side",2), W("Blue bell","6/side",2)] },
+    carry:     { name: "Suitcase Carry", tempo: "walk", rest: "1:30", cue: ["One dumbbell, one side, stay square — do not lean away from it", "70 lb / 32 kg. Grip finisher, goes after every pull is banked."], sets: [W(70,"40 steps",2), W(70,"40 steps",2), W(70,"40 steps",2)] },
+    sidePlank: { name: "Side Plank", tempo: "hold", rest: "0:30", cue: ["Elbow under shoulder, hips stacked and lifted", "If it reproduces the right-side pain, stop the set"], sets: [W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1)] },
+  };
+  const cp = o => JSON.parse(JSON.stringify(o));
+
+  for (let wk = 1; wk <= 16; wk++) {
+    const cyc = Math.floor((wk - 1) / 4), wi = (wk - 1) % 4;
+    const add = cyc * W531_BUMP;
+    const tm = { squat: W531_TM0.squat + add, bench: W531_TM0.bench + add, press: W531_TM0.press + add, dead: W531_TM0.dead + add };
+    const d = wkDates(wk), tag = W531_WEEKS[wi].tag, deload = wi === 3;
+    const cl = `C${cyc + 1}W${wi + 1}`;
+    const dlCue = wk === 1 ? ["THIS NUMBER IS A GUESS. You have not run a Day 3 yet, so the deadlift Training Max was set so this week tops out at 225 — inside what you have already pulled. Whatever you get on the open-ended set recalibrates it: 10+ reps and the TM goes up hard, under 5 and it comes down."] : [];
+
+    SESSIONS.push({ id: `w531-w${wk}-a`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'A', wkStart: d.wkStart, wkEnd: d.wkEnd,
+      title: `5/3/1 ${cl} D1 — Squat · ${tag}`, duration: deload ? "~45 min" : "~70 min",
+      warmup: ["Foam roll ~5 min: quads, glutes, hips, lower back", "Bodyweight squat — 15", "Leg swings — 10 each way, front and side", "Empty bar squat — 10, then 10 more"],
+      exercises: [ w531Main("Back Squat", "3-0-1-0", "3:00", tm.squat, wk - 1, [`Training Max this cycle: ${tm.squat} lb / ${w531Kg(tm.squat)} kg. Every load above is a percentage of that, rounded to what your plates build.`]),
+        cp(ACC.legPress), cp(ACC.pullUp5), cp(ACC.hipThrust), cp(ACC.calf), cp(ACC.pallof) ] });
+
+    SESSIONS.push({ id: `w531-w${wk}-b`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'B', wkStart: d.wkStart, wkEnd: d.wkEnd,
+      title: `5/3/1 ${cl} D2 — Bench & Press · ${tag}`, duration: deload ? "~55 min" : "~80 min",
+      warmup: ["Foam roll ~3 min: upper back, lats", "Arm circles — 15 each direction", "Scapular pulls — 15", "Empty bar bench — 15, then empty bar overhead press — 15"],
+      exercises: [ cp(ACC.halo), cp(ACC.curl), cp(ACC.hammer),
+        w531Main("Bench Press", "2-1-1-0", "3:00", tm.bench, wk - 1, [`Training Max this cycle: ${tm.bench} lb / ${w531Kg(tm.bench)} kg.`, "Set the spotter bars before the first work set. Find the height on a light day, not under the top single."]),
+        w531Main("Barbell Overhead Press", "2-0-1-0", "2:30", tm.press, wk - 1, [`Training Max this cycle: ${tm.press} lb / ${w531Kg(tm.press)} kg.`, "Standing, squeeze the glutes, do not lean back to finish the rep"]),
+        cp(ACC.getUp), cp(ACC.row), cp(ACC.ghd), cp(ACC.lateral) ] });
+
+    SESSIONS.push({ id: `w531-w${wk}-c`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'C', wkStart: d.wkStart, wkEnd: d.wkEnd,
+      title: `5/3/1 ${cl} D3 — Deadlift · ${tag}`, duration: deload ? "~45 min" : "~70 min",
+      warmup: ["Longest warm-up of the week — heavy hinge, right side still grumbling", "Foam roll ~5 min: hamstrings, glutes, lower back", "Bodyweight hip hinge — 15", "Glute bridge — 15", "Empty bar RDL — 10, then bar deadlift — 10"],
+      exercises: [ w531Main("Barbell Deadlift", "1-0-1-1", "3:00", tm.dead, wk - 1, [`Training Max this cycle: ${tm.dead} lb / ${w531Kg(tm.dead)} kg.`, "Pull on the matted platform area — most of that floor is bare concrete", "Straight sets only on the last one if the back rounds. A rounded rep ends the set."].concat(dlCue)),
+        cp(ACC.pullUpD3), cp(ACC.goblet), cp(ACC.buPress), cp(ACC.carry), cp(ACC.sidePlank), cp(ACC.calf) ] });
+
+    SESSIONS.push({ id: `w531-w${wk}-d`, type: 'kb-metcon', category: 'Conditioning', block: 'wendler-dec26', week: wk, slot: 'D', wkStart: d.wkStart, wkEnd: d.wkEnd,
+      title: `5/3/1 W${wk} Conditioning — Rower 4x4`, duration: "~40 min", metconKind: 'forCompletion',
+      protocol: ["Concept2 rower. Zero spinal load — the one that does not touch your back.", "Warm up 10 min easy, rate 20 spm.", "4 rounds: 4 minutes hard, then 3 minutes easy paddling.", "Hard means two or three words out, not a sentence. Rate 26-28.", "No recovery after round 4 — straight into the cool down.", "Cool down 5 min easy, rate 18-20.", "Write down the average split for round 1 and round 4. The gap is the conditioning number we track."],
+      timer: { mode: 'interval', leadInSec: 10, workSec: 240, restSec: 180, rounds: 4, moves: ["Row hard — rate 26-28"] } });
+  }
+})();
 
 // Which week of the current home block are we in? (date range, not a locked day)
 // Whichever block has the most recent start date is "current" — so a new block
