@@ -2116,7 +2116,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.12';
+const APP_VERSION = 'Iron Protocol v9.13';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
@@ -2811,8 +2811,12 @@ function w531Main(name, tempo, rest, tm, wk, extra) {
     buPress:   { name: "Half-Kneeling Bottoms-Up KB Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bell upside down, hand crushing the handle, press from half-kneeling", "BLUE bell — 12 kg / 26 lb. Runs at a fraction of your barbell press and still locks the whole trunk down.", "The set ends when the bell wobbles, not when the shoulder quits", "Reps per side — log 6, not 12"], sets: [W("Blue bell","6/side",2), W("Blue bell","6/side",2), W("Blue bell","6/side",2)] },
     carry:     { name: "Suitcase Carry", tempo: "walk", rest: "1:30", cue: ["One dumbbell, one side, stay square — do not lean away from it", "70 lb / 32 kg. Grip finisher, goes after every pull is banked."], sets: [W(70,"40 steps",2), W(70,"40 steps",2), W(70,"40 steps",2)] },
     sidePlank: { name: "Side Plank", tempo: "hold", rest: "0:30", cue: ["Elbow under shoulder, hips stacked and lifted", "If it reproduces the right-side pain, stop the set"], sets: [W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1)] },
+    kneePlank: { name: "Front Plank — From the Knees", tempo: "hold", rest: "0:30", cue: ["Elbows under shoulders, knees on the floor, straight line from head to knees", "Squeeze the glutes, brace, keep breathing. Do not let the hips sag.", "Mild discomfort is fine. If it brings on the right-side pain, stop the set."], sets: [W("Bodyweight","20 s",2), W("Bodyweight","20 s",2), W("Bodyweight","20 s",2), W("Bodyweight","20 s",2)] },
   };
   const cp = o => JSON.parse(JSON.stringify(o));
+  // Dec 22 2026: knee plank closes every lifting day from week 2 on. It goes LAST on purpose:
+  // logged sets are stored by exercise position, so inserting it higher would shift sets already logged.
+  const kp = wk => wk >= 2 ? [cp(ACC.kneePlank)] : [];
 
   for (let wk = 1; wk <= 16; wk++) {
     const cyc = Math.floor((wk - 1) / 4), wi = (wk - 1) % 4;
@@ -2826,7 +2830,7 @@ function w531Main(name, tempo, rest, tm, wk, extra) {
       title: `5/3/1 ${cl} D1 — Squat · ${tag}`, duration: deload ? "~45 min" : "~70 min",
       warmup: ["Foam roll ~5 min: quads, glutes, hips, lower back", "Bodyweight squat — 15", "Leg swings — 10 each way, front and side", "Empty bar squat — 10, then 10 more"],
       exercises: [ w531Main("Back Squat", "3-0-1-0", "3:00", tm.squat, wk - 1, [`Training Max this cycle: ${tm.squat} lb / ${w531Kg(tm.squat)} kg. Every load above is a percentage of that, rounded to what your plates build.`]),
-        cp(ACC.legPress), cp(ACC.pullUp5), cp(ACC.hipThrust), cp(ACC.calf), cp(ACC.pallof) ] });
+        cp(ACC.legPress), cp(ACC.pullUp5), cp(ACC.hipThrust), cp(ACC.calf), cp(ACC.pallof), ...kp(wk) ] });
 
     SESSIONS.push({ id: `w531-w${wk}-b`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'B', wkStart: d.wkStart, wkEnd: d.wkEnd,
       title: `5/3/1 ${cl} D2 — Bench & Press · ${tag}`, duration: deload ? "~55 min" : "~80 min",
@@ -2834,13 +2838,13 @@ function w531Main(name, tempo, rest, tm, wk, extra) {
       exercises: [ cp(ACC.halo), cp(ACC.curl), cp(ACC.hammer),
         w531Main("Bench Press", "2-1-1-0", "3:00", tm.bench, wk - 1, [`Training Max this cycle: ${tm.bench} lb / ${w531Kg(tm.bench)} kg.`, "Set the spotter bars before the first work set. Find the height on a light day, not under the top single."]),
         w531Main("Barbell Overhead Press", "2-0-1-0", "2:30", tm.press, wk - 1, [`Training Max this cycle: ${tm.press} lb / ${w531Kg(tm.press)} kg.`, "Standing, squeeze the glutes, do not lean back to finish the rep"]),
-        cp(ACC.getUp), cp(ACC.row), cp(ACC.ghd), cp(ACC.lateral) ] });
+        cp(ACC.getUp), cp(ACC.row), cp(ACC.ghd), cp(ACC.lateral), ...kp(wk) ] });
 
     SESSIONS.push({ id: `w531-w${wk}-c`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'C', wkStart: d.wkStart, wkEnd: d.wkEnd,
       title: `5/3/1 ${cl} D3 — Deadlift · ${tag}`, duration: deload ? "~45 min" : "~70 min",
       warmup: ["Longest warm-up of the week — heavy hinge, right side still grumbling", "Foam roll ~5 min: hamstrings, glutes, lower back", "Bodyweight hip hinge — 15", "Glute bridge — 15", "Empty bar RDL — 10, then bar deadlift — 10"],
       exercises: [ w531Main("Barbell Deadlift", "1-0-1-1", "3:00", tm.dead, wk - 1, [`Training Max this cycle: ${tm.dead} lb / ${w531Kg(tm.dead)} kg.`, "Pull on the matted platform area — most of that floor is bare concrete", "Straight sets only on the last one if the back rounds. A rounded rep ends the set."].concat(dlCue)),
-        cp(ACC.pullUpD3), cp(ACC.goblet), cp(ACC.buPress), cp(ACC.carry), cp(ACC.sidePlank), cp(ACC.calf) ] });
+        cp(ACC.pullUpD3), cp(ACC.goblet), cp(ACC.buPress), cp(ACC.carry), cp(ACC.sidePlank), cp(ACC.calf), ...kp(wk) ] });
 
     SESSIONS.push({ id: `w531-w${wk}-d`, type: 'kb-metcon', category: 'Conditioning', block: 'wendler-dec26', week: wk, slot: 'D', wkStart: d.wkStart, wkEnd: d.wkEnd,
       title: `5/3/1 W${wk} Conditioning — Rower 4x4`, duration: "~40 min", metconKind: 'forCompletion',
