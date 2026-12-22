@@ -2105,6 +2105,59 @@ const WARMUP = [
   'Bands — pull-aparts, Y-T-W',
 ];
 
+// CORE REBUILD — four stages, six copies of each because a session can only be logged once.
+// No dates on purpose: he moves up when a stage stays quiet, not when a week ends. With no wkStart
+// these never count as the "current block". Must stay ABOVE the state code, which looks sessions up by position.
+(function buildCoreRebuild() {
+  const BW = "Bodyweight";
+  const x3 = (r, rir) => [W(BW, r, rir), W(BW, r, rir), W(BW, r, rir)];
+  const PAIN = "Up to 2 out of 10 is fine. Sharper than that, stop the set.";
+  const side = r => ({ name: "Side Plank", tempo: "hold", rest: "0:30", cue: ["Elbow under shoulder, hips stacked and lifted", "On deadlift day skip this one, you already have it there"], sets: x3(r, 2) });
+  const STAGES = [
+    { n: 1, tag: "Hold", ex: [
+      { name: "Knee Plank", tempo: "hold", rest: "0:30", cue: ["Elbows under shoulders, knees down, straight line head to knees", "Squeeze the glutes, brace, keep breathing", PAIN], sets: [W(BW, "20 s", 2)].concat(x3("20 s", 2)) },
+      side("20 s/side"),
+      { name: "Glute Bridge", tempo: "2-0-1-1", rest: "0:30", cue: ["On your back, feet flat, drive through the heels", "Squeeze at the top. Do not arch the lower back to get higher."], sets: x3(12, 3) } ] },
+    { n: 2, tag: "Longer Hold", ex: [
+      { name: "Full Plank", tempo: "hold", rest: "0:30", cue: ["On the toes, elbows under shoulders, straight line head to heels", "Squeeze the glutes. If the hips sag, end the set.", PAIN], sets: [W(BW, "30 s", 2)].concat(x3("30 s", 2)) },
+      side("30 s/side"),
+      { name: "Glute Bridge — 3 Second Hold", tempo: "2-0-1-3", rest: "0:30", cue: ["Hold 3 seconds at the top of every rep", "Ribs down, lower back quiet"], sets: x3(10, 3) } ] },
+    { n: 3, tag: "Add the Legs", ex: [
+      { name: "Full Plank", tempo: "hold", rest: "0:30", cue: ["On the toes, straight line head to heels, glutes tight", PAIN], sets: x3("40 s", 2) },
+      { name: "Heel Taps", tempo: "slow", rest: "0:30", cue: ["On your back, knees over hips, lower back flat on the floor", "Lower one heel to the floor and bring it back. Knee stays bent.", "Reps per side. Log 8, not 16."], sets: x3("8/side", 2) },
+      { name: "Bird Dog", tempo: "slow", rest: "0:30", cue: ["Hands and knees, reach the opposite arm and leg", "Go easy on the right leg: reaching it back is one of the moves that hurt. Shorten the reach if you feel it.", "Reps per side. Log 6, not 12."], sets: x3("6/side", 2) } ] },
+    { n: 4, tag: "Curl Again", ex: [
+      { name: "Head and Shoulder Curl", tempo: "2-1-2-0", rest: "0:30", cue: ["Knees bent, lift only the head and shoulders, small and slow", "This is the move that brought it on. If it still does, go back to stage 3.", PAIN], sets: x3(8, 3) },
+      { name: "Dead Bug", tempo: "slow", rest: "0:45", cue: ["Lower back flat on the floor the whole time", "Opposite arm and leg, slow. Stop if the back lifts.", "Reps per side. Log 6, not 12."], sets: x3("6/side", 2) },
+      side("40 s/side") ] },
+  ];
+  const COPIES = 6;
+  STAGES.forEach(st => {
+    for (let k = 1; k <= COPIES; k++) {
+      SESSIONS.push({ id: `core-s${st.n}-${k}`, type: 'gym', category: 'Home', block: 'core-rebuild', group: 'Core Rebuild', stamp: `Core · Stage ${st.n}`,
+        title: `Core Rebuild · Stage ${st.n}, ${st.tag} · ${k} of ${COPIES}`, duration: "~10 min",
+        warmupLabel: "How to use it",
+        warmup: ["Three or four days a week. On lifting days do it after your lifts.",
+          st.n < 4 ? `Move up to stage ${st.n + 1} after about a week at 2 out of 10 or less, and no worse the next morning. You do not need all six.` : "Last stage. Once this stays quiet for about a week, dead bugs and regular core work are back on.",
+          st.n > 1 ? `If it flares up, drop back to stage ${st.n - 1}.` : "If it flares up, stop and rest it a few days."],
+        exercises: JSON.parse(JSON.stringify(st.ex)) });
+    }
+  });
+})();
+
+// Where the Home tab opens: the core session he last touched if unfinished, otherwise the next one after it.
+function coreDefaultIdx() {
+  const core = SESSIONS.map((s, i) => ({ s, i })).filter(({s}) => s.block === 'core-rebuild');
+  let last = -1, lastDay = '';
+  core.forEach(({s}, p) => {
+    if (getSessionCompletion(s.id) === 'none') return;
+    const ss = state.sessions[s.id] || {}, day = ss.touchedDate || ss.doneDate || '';
+    if (day >= lastDay) { last = p; lastDay = day; }
+  });
+  const next = core.slice(Math.max(last, 0)).find(({s}) => getSessionCompletion(s.id) !== 'complete');
+  return next ? next.i : (core.length ? core[core.length - 1].i : -1);
+}
+
 const KB_WARMUP = [
   'Hip mobility — CARs, 90/90s',
   'Halos with KB — 5 each direction',
@@ -2116,7 +2169,7 @@ const KB_WARMUP = [
 // STATE
 // ============================================================
 const STORE_KEY = 'workoutPwaState_v2';
-const APP_VERSION = 'Iron Protocol v9.13';
+const APP_VERSION = 'Iron Protocol v9.14';
 // Actuals boxes: whatever is typed goes straight into the saved draft (see makeDraft), so it survives a redraw.
 document.addEventListener('input', (e) => {
   const t = e.target, m = t && t.id && t.id.match(/^ed([WRI])_(\d+_\d+)$/);
@@ -2375,6 +2428,7 @@ function blockMonthLong(s) {
 // What a session IS when it has no calendar date: "Sep 2026 · W1"
 function sessionStamp(s) {
   if (!s) return '';
+  if (s.stamp) return s.stamp;
   if (s.date) return fmtDate(s.date);
   const m = blockMonthShort(s);
   if (!m) return s.duration || 'Anytime';
@@ -2630,6 +2684,7 @@ function isExComplete(sid, eIdx) {
 // ============================================================
 // The session a category should open on: current block, first slot not yet finished.
 function defaultSessionIdx(cat) {
+  if (cat === 'Home') { const c = coreDefaultIdx(); if (c >= 0) return c; }
   const cur = latestBlockId();
   const inBlock = SESSIONS.map((s, i) => ({ s, i })).filter(({s}) => s.category === cat && s.block === cur);
   if (inBlock.length) {
@@ -2811,12 +2866,8 @@ function w531Main(name, tempo, rest, tm, wk, extra) {
     buPress:   { name: "Half-Kneeling Bottoms-Up KB Press", tempo: "2-0-1-0", rest: "1:30", cue: ["Bell upside down, hand crushing the handle, press from half-kneeling", "BLUE bell — 12 kg / 26 lb. Runs at a fraction of your barbell press and still locks the whole trunk down.", "The set ends when the bell wobbles, not when the shoulder quits", "Reps per side — log 6, not 12"], sets: [W("Blue bell","6/side",2), W("Blue bell","6/side",2), W("Blue bell","6/side",2)] },
     carry:     { name: "Suitcase Carry", tempo: "walk", rest: "1:30", cue: ["One dumbbell, one side, stay square — do not lean away from it", "70 lb / 32 kg. Grip finisher, goes after every pull is banked."], sets: [W(70,"40 steps",2), W(70,"40 steps",2), W(70,"40 steps",2)] },
     sidePlank: { name: "Side Plank", tempo: "hold", rest: "0:30", cue: ["Elbow under shoulder, hips stacked and lifted", "If it reproduces the right-side pain, stop the set"], sets: [W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1), W("Bodyweight","30 s/side",1)] },
-    kneePlank: { name: "Front Plank — From the Knees", tempo: "hold", rest: "0:30", cue: ["Elbows under shoulders, knees on the floor, straight line from head to knees", "Squeeze the glutes, brace, keep breathing. Do not let the hips sag.", "Mild discomfort is fine. If it brings on the right-side pain, stop the set."], sets: [W("Bodyweight","20 s",2), W("Bodyweight","20 s",2), W("Bodyweight","20 s",2), W("Bodyweight","20 s",2)] },
   };
   const cp = o => JSON.parse(JSON.stringify(o));
-  // Dec 22 2026: knee plank closes every lifting day from week 2 on. It goes LAST on purpose:
-  // logged sets are stored by exercise position, so inserting it higher would shift sets already logged.
-  const kp = wk => wk >= 2 ? [cp(ACC.kneePlank)] : [];
 
   for (let wk = 1; wk <= 16; wk++) {
     const cyc = Math.floor((wk - 1) / 4), wi = (wk - 1) % 4;
@@ -2830,7 +2881,7 @@ function w531Main(name, tempo, rest, tm, wk, extra) {
       title: `5/3/1 ${cl} D1 — Squat · ${tag}`, duration: deload ? "~45 min" : "~70 min",
       warmup: ["Foam roll ~5 min: quads, glutes, hips, lower back", "Bodyweight squat — 15", "Leg swings — 10 each way, front and side", "Empty bar squat — 10, then 10 more"],
       exercises: [ w531Main("Back Squat", "3-0-1-0", "3:00", tm.squat, wk - 1, [`Training Max this cycle: ${tm.squat} lb / ${w531Kg(tm.squat)} kg. Every load above is a percentage of that, rounded to what your plates build.`]),
-        cp(ACC.legPress), cp(ACC.pullUp5), cp(ACC.hipThrust), cp(ACC.calf), cp(ACC.pallof), ...kp(wk) ] });
+        cp(ACC.legPress), cp(ACC.pullUp5), cp(ACC.hipThrust), cp(ACC.calf), cp(ACC.pallof) ] });
 
     SESSIONS.push({ id: `w531-w${wk}-b`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'B', wkStart: d.wkStart, wkEnd: d.wkEnd,
       title: `5/3/1 ${cl} D2 — Bench & Press · ${tag}`, duration: deload ? "~55 min" : "~80 min",
@@ -2838,13 +2889,13 @@ function w531Main(name, tempo, rest, tm, wk, extra) {
       exercises: [ cp(ACC.halo), cp(ACC.curl), cp(ACC.hammer),
         w531Main("Bench Press", "2-1-1-0", "3:00", tm.bench, wk - 1, [`Training Max this cycle: ${tm.bench} lb / ${w531Kg(tm.bench)} kg.`, "Set the spotter bars before the first work set. Find the height on a light day, not under the top single."]),
         w531Main("Barbell Overhead Press", "2-0-1-0", "2:30", tm.press, wk - 1, [`Training Max this cycle: ${tm.press} lb / ${w531Kg(tm.press)} kg.`, "Standing, squeeze the glutes, do not lean back to finish the rep"]),
-        cp(ACC.getUp), cp(ACC.row), cp(ACC.ghd), cp(ACC.lateral), ...kp(wk) ] });
+        cp(ACC.getUp), cp(ACC.row), cp(ACC.ghd), cp(ACC.lateral) ] });
 
     SESSIONS.push({ id: `w531-w${wk}-c`, type: 'gym', category: 'Gym', block: 'wendler-dec26', week: wk, slot: 'C', wkStart: d.wkStart, wkEnd: d.wkEnd,
       title: `5/3/1 ${cl} D3 — Deadlift · ${tag}`, duration: deload ? "~45 min" : "~70 min",
       warmup: ["Longest warm-up of the week — heavy hinge, right side still grumbling", "Foam roll ~5 min: hamstrings, glutes, lower back", "Bodyweight hip hinge — 15", "Glute bridge — 15", "Empty bar RDL — 10, then bar deadlift — 10"],
       exercises: [ w531Main("Barbell Deadlift", "1-0-1-1", "3:00", tm.dead, wk - 1, [`Training Max this cycle: ${tm.dead} lb / ${w531Kg(tm.dead)} kg.`, "Pull on the matted platform area — most of that floor is bare concrete", "Straight sets only on the last one if the back rounds. A rounded rep ends the set."].concat(dlCue)),
-        cp(ACC.pullUpD3), cp(ACC.goblet), cp(ACC.buPress), cp(ACC.carry), cp(ACC.sidePlank), cp(ACC.calf), ...kp(wk) ] });
+        cp(ACC.pullUpD3), cp(ACC.goblet), cp(ACC.buPress), cp(ACC.carry), cp(ACC.sidePlank), cp(ACC.calf) ] });
 
     SESSIONS.push({ id: `w531-w${wk}-d`, type: 'kb-metcon', category: 'Conditioning', block: 'wendler-dec26', week: wk, slot: 'D', wkStart: d.wkStart, wkEnd: d.wkEnd,
       title: `5/3/1 W${wk} Conditioning — Rower 4x4`, duration: "~40 min", metconKind: 'forCompletion',
@@ -3323,7 +3374,7 @@ function renderStrength(ses, app) {
   const wu = document.createElement('div');
   wu.className = 'warmup-block';
   const wuList = ses.warmup || (ses.type === 'kb-strength' ? KB_WARMUP : WARMUP);
-  wu.innerHTML = `<div class="label">Warm-up</div><ul>${wuList.map(w => `<li>${w}</li>`).join('')}</ul>`;
+  wu.innerHTML = `<div class="label">${ses.warmupLabel || 'Warm-up'}</div><ul>${wuList.map(w => `<li>${w}</li>`).join('')}</ul>`;
   app.appendChild(wu);
 
   ses.exercises.forEach((ex, eIdx) => {
@@ -4363,6 +4414,8 @@ function openSessionPicker() {
   rows.sort((a, b) => {
     const ka = gkey(a.s), kb = gkey(b.s);
     if (ka !== kb) {
+      if (ka === 'core-rebuild') return -1;
+      if (kb === 'core-rebuild') return 1;
       if (ka === curBlock) return -1;
       if (kb === curBlock) return 1;
       return (gStart[kb] || '').localeCompare(gStart[ka] || '');
@@ -4376,7 +4429,7 @@ function openSessionPicker() {
       lastGroup = gkey(s);
       const gh = document.createElement('div');
       gh.className = 'si-group' + (lastGroup === curBlock ? ' current' : '');
-      gh.textContent = blockMonthLong(s) + (lastGroup === curBlock ? ' · current block' : '');
+      gh.textContent = (s.group || blockMonthLong(s)) + (lastGroup === curBlock ? ' · current block' : '');
       list.appendChild(gh);
     }
     let statusCls = '';
